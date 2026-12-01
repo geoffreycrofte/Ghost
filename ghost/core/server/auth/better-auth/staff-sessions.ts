@@ -7,7 +7,10 @@ export type StaffSessionsDeps = {
   getAuth(): Pick<
     GhostAuth['api'],
     'createVerifiedSession' | 'createSsoSession' | 'revokeUserSessions' | 'revokeAllSessions'
-  >;
+  > & {
+    /** Registered only where authenticator apps can be on */
+    resetTwoFactor?: GhostAuth['api'] extends { resetTwoFactor: infer Reset } ? Reset : never;
+  };
   /** Deletes the user's legacy `sessions` rows */
   deleteLegacyUserSessions(userId: string): Promise<unknown>;
   getAdminOrigin(): string;
@@ -30,6 +33,23 @@ export function createStaffSessions(deps: StaffSessionsDeps) {
           throw result.reason;
         }
       }
+    },
+
+    /**
+     * Turns off another user's authenticator app, emails them, and signs them out everywhere.
+     * Returns false where apps can't be on, as the plugin isn't registered.
+     */
+    async resetTwoFactor(
+      userId: string,
+      details: { actorName: string; userAgent?: string; ipAddress?: string },
+    ): Promise<boolean> {
+      const reset = deps.getAuth().resetTwoFactor;
+      if (!reset) {
+        return false;
+      }
+      await reset({ body: { userId, ...details } });
+      await this.revokeUserSessions(userId);
+      return true;
     },
 
     /** Also deletes every app token. */

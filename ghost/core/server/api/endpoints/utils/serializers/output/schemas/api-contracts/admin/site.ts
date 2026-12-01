@@ -16,6 +16,14 @@ export const record = z.strictObject({
   sentry_dsn: z.string().optional(),
   sentry_env: z.string().optional(),
   site_uuid: z.string(),
+  // How staff sign in: only the Admin API's `/site/` (site.readAdmin) has it
+  auth: z
+    .strictObject({
+      engine: z.enum(['legacy', 'better-auth']),
+      client: z.enum(['better-auth', 'ghost']),
+      methods: z.strictObject({ totp: z.boolean() }),
+    })
+    .optional(),
 });
 
 export const responses = {
