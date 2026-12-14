@@ -877,7 +877,7 @@ overrides:
   moment-timezone: 0.6.6
   '@types/bookshelf>knex': 3.3.0
   juice>cheerio: 1.2.0
-  mppx>ox: 0.16.6
+  mppx>ox: 0.16.4
   '@tryghost/kg-default-cards': workspace:*
   '@tryghost/mg-utils>fast-xml-parser': ^5.12.1
   consolidate@0.15.1: ^1.0.4
@@ -2741,7 +2741,7 @@ importers:
         version: 0.6.6
       mppx:
         specifier: 'catalog:'
-        version: 0.22.10(@x402/core@2.34.0)(@x402/evm@2.34.0)(@x402/hono@2.34.0)(express@4.22.3(supports-color@10.2.2))(hono@4.13.24)(viem@2.58.10)
+        version: 0.22.10(@x402/core@2.34.0)(@x402/evm@2.34.0)(@x402/hono@2.34.0)(express@4.22.3(supports-color@10.2.2))(hono@4.13.24)(viem@2.58.12)
       multer:
         specifier: 2.5.0
         version: 2.5.0
@@ -13966,11 +13966,8 @@ packages:
     resolution: {integrity: sha512-19YVAg7T+WTrxggPukVq7DjTv6+PJ867TmhCvBsYwmbFCsZd344rq2Ld1p0wo8f8Qrrhgp82c6FJRqdXWtSEhg==}
     engines: {node: '>= 0.4'}
 
-  ox@0.14.67:
-    resolution: {integrity: sha512-6v6UlwgsmiyTujZp0aVDuN8uIBAtl/QZadBADFRZ2zp1+CM9TqDzd+rPKJ5PYvWPlCvz8JvoO9dTr42+1PhBhA==}
-
-  ox@0.16.6:
-    resolution: {integrity: sha512-luczp26ChGafDGZTbe/3/OxvaYioX4/ELLinQy9AYGxmc0oZc4gJW/9r5qP6t1/BLfPF8A0yU+8Phf3ZbqdMWg==}
+  ox@0.16.4:
+    resolution: {integrity: sha512-zqQ1ZM3uAe5oJwvkc14e+0++HU4gZwc2svTEqsHxVuBSlF9PQBVc6dIvukac0CaeB7SPaOwjDtmMAO5igq8gPw==}
     peerDependencies:
       fastslhdsa: ^0.1.0
     peerDependenciesMeta:
@@ -16174,8 +16171,8 @@ packages:
   victory-vendor@36.9.2:
     resolution: {integrity: sha512-PnpQQMuxlwYdocC8fIJqVXvkeViHYzotI+NJrCuav0ZYFoq912ZHBk3mCeuj+5/VpodOjPe1z0Fk2ihgzlXqjQ==}
 
-  viem@2.58.10:
-    resolution: {integrity: sha512-/jbUhu/aKTMT7E//ooGfW1UH2kcGgs42INvx1+HhsY4DHeGFiom/NU5rI/Fzl01GsMuLaMc/TflEX425AGxe4A==}
+  viem@2.58.12:
+    resolution: {integrity: sha512-Jstj4fdDYtohsKMqidKPcBWcHf8botY29pjR5yx5+focVhoqvhatsJgAxnD+rzLm9ZGqnPDcAkknCIAZ7VFl5A==}
     peerDependencies:
       mppx: '>=0.17.0'
     peerDependenciesMeta:
@@ -17030,7 +17027,7 @@ snapshots:
     dependencies:
       '@clack/core': 1.4.3
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.0
+      fast-wrap-ansi: 0.2.4
       sisteransi: 1.0.5
 
   '@codemirror/autocomplete@6.20.4':
@@ -19864,11 +19861,11 @@ snapshots:
       '@noble/hashes': 1.8.2
       apg-js: 4.4.0
 
-  '@signinwithethereum/siwe@4.2.1(viem@2.58.10)':
+  '@signinwithethereum/siwe@4.2.1(viem@2.58.12)':
     dependencies:
       '@signinwithethereum/siwe-parser': 4.2.1
     optionalDependencies:
-      viem: 2.58.10(mppx@0.22.10)
+      viem: 2.58.12(mppx@0.22.10)
 
   '@simple-dom/document@1.4.0':
     dependencies:
@@ -21397,10 +21394,11 @@ snapshots:
   '@x402/evm@2.34.0(mppx@0.22.10)':
     dependencies:
       '@x402/core': 2.34.0
-      viem: 2.58.10(mppx@0.22.10)
+      viem: 2.58.12(mppx@0.22.10)
       zod: 4.6.7(patch_hash=011cbd2c390354e6d9b4a7c1d83ee357aec0ab419beb9a74d91587ce9b33c6a6)
     transitivePeerDependencies:
       - bufferutil
+      - fastslhdsa
       - mppx
       - utf-8-validate
 
@@ -21408,16 +21406,17 @@ snapshots:
     dependencies:
       '@noble/curves': 1.9.7
       '@scure/base': 1.2.6
-      '@signinwithethereum/siwe': 4.2.1(viem@2.58.10)
+      '@signinwithethereum/siwe': 4.2.1(viem@2.58.12)
       '@x402/core': 2.34.0
       ajv: 8.20.0
       jose: 5.10.0
       tweetnacl: 1.0.3
-      viem: 2.58.10(mppx@0.22.10)
+      viem: 2.58.12(mppx@0.22.10)
       zod: 4.6.7(patch_hash=011cbd2c390354e6d9b4a7c1d83ee357aec0ab419beb9a74d91587ce9b33c6a6)
     transitivePeerDependencies:
       - bufferutil
       - ethers
+      - fastslhdsa
       - mppx
       - utf-8-validate
 
@@ -21429,6 +21428,7 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - ethers
+      - fastslhdsa
       - mppx
       - utf-8-validate
 
@@ -25622,11 +25622,11 @@ snapshots:
 
   moment@2.31.0: {}
 
-  mppx@0.22.10(@x402/core@2.34.0)(@x402/evm@2.34.0)(@x402/hono@2.34.0)(express@4.22.3(supports-color@10.2.2))(hono@4.13.24)(viem@2.58.10):
+  mppx@0.22.10(@x402/core@2.34.0)(@x402/evm@2.34.0)(@x402/hono@2.34.0)(express@4.22.3(supports-color@10.2.2))(hono@4.13.24)(viem@2.58.12):
     dependencies:
-      ox: 0.16.6
+      ox: 0.16.4
       structured-headers: 2.1.0
-      viem: 2.58.10(mppx@0.22.10)
+      viem: 2.58.12(mppx@0.22.10)
       zod: 4.6.7(patch_hash=011cbd2c390354e6d9b4a7c1d83ee357aec0ab419beb9a74d91587ce9b33c6a6)
     optionalDependencies:
       '@x402/core': 2.34.0
@@ -26061,18 +26061,7 @@ snapshots:
       object-keys: 1.1.1
       safe-push-apply: 1.0.0
 
-  ox@0.14.67:
-    dependencies:
-      '@adraffy/ens-normalize': 1.11.1
-      '@noble/ciphers': 1.3.0
-      '@noble/curves': 1.9.1
-      '@noble/hashes': 1.8.0
-      '@scure/bip32': 1.7.0
-      '@scure/bip39': 1.6.0
-      abitype: 1.2.3
-      eventemitter3: 5.0.1
-
-  ox@0.16.6:
+  ox@0.16.4:
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -28695,7 +28684,7 @@ snapshots:
       d3-time: 3.1.1
       d3-timer: 3.0.2
 
-  viem@2.58.10(mppx@0.22.10):
+  viem@2.58.12(mppx@0.22.10):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
@@ -28703,12 +28692,13 @@ snapshots:
       '@scure/bip39': 1.6.0
       abitype: 1.2.3
       isows: 1.0.7(ws@8.23.1)
-      ox: 0.14.67
+      ox: 0.16.4
       ws: 8.23.1
     optionalDependencies:
-      mppx: 0.22.10(@x402/core@2.34.0)(@x402/evm@2.34.0)(@x402/hono@2.34.0)(express@4.22.3(supports-color@10.2.2))(hono@4.13.24)(viem@2.58.10)
+      mppx: 0.22.10(@x402/core@2.34.0)(@x402/evm@2.34.0)(@x402/hono@2.34.0)(express@4.22.3(supports-color@10.2.2))(hono@4.13.24)(viem@2.58.12)
     transitivePeerDependencies:
       - bufferutil
+      - fastslhdsa
       - utf-8-validate
 
   vinyl-contents@2.0.0:
